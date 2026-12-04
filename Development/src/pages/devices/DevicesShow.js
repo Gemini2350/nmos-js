@@ -3,7 +3,6 @@ import {
     ArrayField,
     BooleanField,
     Loading,
-    ReferenceArrayField,
     ReferenceField,
     ReferenceManyField,
     ShowContextProvider,
@@ -202,14 +201,12 @@ const ControlAddressField = ({
             <Typography
                 color="textPrimary"
                 component="a"
-                href="#"
+                href={launchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
                 variant="body2"
-                style={{ textDecoration: 'underline', cursor: 'pointer' }}
+                style={{ textDecoration: 'underline' }}
                 title={`Open IS-12 Browser\n${ncpHref}`}
-                onClick={event => {
-                    event.preventDefault();
-                    window.open(launchUrl, '_blank', 'noopener,noreferrer');
-                }}
             >
                 {href}
             </Typography>
@@ -264,16 +261,24 @@ const ShowSummaryTab = ({ record, ...props }) => {
                 >
                     <LinkChipField />
                 </ReferenceField>
-                <ReferenceArrayField source="receivers" reference="receivers">
+                <ReferenceManyField
+                    label="Receivers"
+                    reference="receivers"
+                    target="device_id"
+                >
                     <SingleFieldList linkType="show">
                         <LinkChipField />
                     </SingleFieldList>
-                </ReferenceArrayField>
-                <ReferenceArrayField source="senders" reference="senders">
+                </ReferenceManyField>
+                <ReferenceManyField
+                    label="Senders"
+                    reference="senders"
+                    target="device_id"
+                >
                     <SingleFieldList linkType="show">
                         <LinkChipField />
                     </SingleFieldList>
-                </ReferenceArrayField>
+                </ReferenceManyField>
                 <ReferenceManyField
                     label="Sources"
                     reference="sources"

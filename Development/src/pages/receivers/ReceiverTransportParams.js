@@ -76,7 +76,7 @@ const MQTTReceiverLeg = ({ data }) => {
 };
 
 const MQTTReceiverEdit = ({ record }) => {
-    const data = get(record, '$staged.transport_params');
+    const data = get(record, '$staged.transport_params', []);
     const uniqueKeys = Object.keys(
         data.reduce((result, obj) => Object.assign(result, obj), {})
     );
@@ -256,7 +256,7 @@ const RTPReceiverLeg = ({ data }) => {
 };
 
 const RTPReceiverEdit = ({ record }) => {
-    const data = get(record, '$staged.transport_params');
+    const data = get(record, '$staged.transport_params', []);
     const uniqueKeys = Object.keys(
         data.reduce((result, obj) => Object.assign(result, obj), {})
     );
@@ -420,7 +420,7 @@ const WebSocketReceiverLeg = ({ data }) => {
 };
 
 const WebSocketReceiverEdit = ({ record }) => {
-    const data = get(record, '$staged.transport_params');
+    const data = get(record, '$staged.transport_params', []);
     const uniqueKeys = Object.keys(
         data.reduce((result, obj) => Object.assign(result, obj), {})
     );
@@ -502,7 +502,7 @@ const MXLReceiverLeg = ({ data }) => {
 };
 
 const MXLReceiverEdit = ({ record }) => {
-    const data = get(record, '$staged.transport_params');
+    const data = get(record, '$staged.transport_params', []);
     const uniqueKeys = Object.keys(
         data.reduce((result, obj) => Object.assign(result, obj), {})
     );
@@ -513,17 +513,21 @@ const MXLReceiverEdit = ({ record }) => {
             source="$staged.transport_params"
         >
             <CardFormIterator disableRemove disableAdd>
-                <TransportParamInput
-                    source="mxl_domain_id"
-                    label="MXL Domain ID"
-                    nullable
-                    auto
-                />
-                <TransportParamInput
-                    source="mxl_flow_id"
-                    label="MXL Flow ID"
-                    nullable
-                />
+                {uniqueKeys.includes('mxl_domain_id') && (
+                    <TransportParamInput
+                        source="mxl_domain_id"
+                        label="MXL Domain ID"
+                        nullable
+                        auto
+                    />
+                )}
+                {uniqueKeys.includes('mxl_flow_id') && (
+                    <TransportParamInput
+                        source="mxl_flow_id"
+                        label="MXL Flow ID"
+                        nullable
+                    />
+                )}
                 {params_ext.length !== 0 && <SanitizedDivider />}
                 {params_ext.map(param => (
                     <GenericTransportParamInput
@@ -564,7 +568,7 @@ const GenericReceiverLeg = ({ data }) => (
 );
 
 const GenericReceiverEdit = ({ record }) => {
-    const data = get(record, '$staged.transport_params');
+    const data = get(record, '$staged.transport_params', []);
     const uniqueKeys = Object.keys(
         data.reduce((result, obj) => Object.assign(result, obj), {})
     );
